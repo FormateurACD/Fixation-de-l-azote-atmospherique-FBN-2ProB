@@ -36,7 +36,8 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 .mascot-button img{object-fit:contain;image-rendering:auto}
 .mascot-button:not(.docked){width:190px;height:190px;animation:mascotBob 3.2s ease-in-out infinite}
 @keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.mascot-button.docked{width:96px;height:96px;right:20px;bottom:20px}
+@keyframes mascotDockBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-3deg)}50%{transform:translateY(-2px) rotate(0)}75%{transform:translateY(-5px) rotate(3deg)}}
+.mascot-button.docked{width:96px;height:96px;right:20px;bottom:20px;animation:mascotDockBob 2.4s ease-in-out infinite;transform-origin:center bottom;will-change:transform}
 @media(max-width:620px){.mascot-button.docked{width:82px;height:82px;right:12px;bottom:12px}}
 
 
@@ -60,7 +61,7 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 .mascot-hint{position:fixed;z-index:1002;right:90px;bottom:27px;background:#fff;border:1px solid #cfe5d4;border-radius:14px;padding:9px 12px;box-shadow:0 4px 16px #002b1720;font-size:13px;font-weight:700;color:#175b3a;opacity:0;pointer-events:none;transition:opacity .3s}
 .mascot-hint.show{opacity:1}
 @media(max-width:620px){.mascot-button.docked{right:12px;bottom:12px;width:56px;height:56px;font-size:33px}.mascot-hint{right:78px;bottom:18px;max-width:210px}}
-@media(prefers-reduced-motion:reduce){.mascot-welcome,.mascot-button,.mascot-hint{transition:none}.mascot-button.pop,.mascot-button.pop:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.mascot-welcome,.mascot-button,.mascot-hint{transition:none}.mascot-button.pop,.mascot-button.pop:after,.mascot-button.docked{animation:none}}
 
 </style></head>
 <body>
