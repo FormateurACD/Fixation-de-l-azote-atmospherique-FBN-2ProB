@@ -31,8 +31,39 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 /* Accueil : affichage sans animation particulière */
 
 /* Onglet Nodosités : affichage sans animation particulière */
+
+/* Mascotte d'accueil */
+.mascot-welcome{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(10,45,29,.78);backdrop-filter:blur(5px);transition:opacity .45s ease,visibility .45s ease}
+.mascot-welcome.gone{opacity:0;visibility:hidden;pointer-events:none}
+.mascot-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px;max-width:min(90vw,430px);text-align:center;color:#173c2a;background:#fff;border:3px solid #b8dfc2;border-radius:24px;box-shadow:0 18px 60px #001b1080}
+.mascot-card p{margin:0;line-height:1.5}
+.mascot-card strong{color:#087343}
+.mascot-button{position:fixed;z-index:1001;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:#e8f7e9;box-shadow:0 8px 26px #002b1740;cursor:pointer;font-size:66px;display:grid;place-items:center;transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),width .7s,height .7s,transform .7s,background .3s}
+.mascot-button:focus-visible{outline:4px solid #f4c542;outline-offset:5px}
+.mascot-button.docked{left:auto;top:auto;right:18px;bottom:18px;width:62px;height:62px;transform:none;font-size:37px}
+.mascot-button:after{content:"";position:absolute;inset:-9px;border:3px dashed #7bc58e;border-radius:50%;opacity:0;pointer-events:none}
+.mascot-button.pop{animation:mascotPop .62s ease-out}
+.mascot-button.pop:after{animation:mascotBurst .62s ease-out}
+@keyframes mascotPop{0%{scale:1}35%{scale:1.35}65%{scale:.72}100%{scale:1}}
+@keyframes mascotBurst{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.mascot-hint{position:fixed;z-index:1000;right:90px;bottom:27px;background:#fff;border:1px solid #cfe5d4;border-radius:14px;padding:9px 12px;box-shadow:0 4px 16px #002b1720;font-size:13px;font-weight:700;color:#175b3a;opacity:0;pointer-events:none;transition:opacity .3s}
+.mascot-hint.show{opacity:1}
+@media(max-width:620px){.mascot-button.docked{right:12px;bottom:12px;width:56px;height:56px;font-size:33px}.mascot-hint{right:78px;bottom:18px;max-width:210px}}
+@media(prefers-reduced-motion:reduce){.mascot-welcome,.mascot-button,.mascot-hint{transition:none}.mascot-button.pop,.mascot-button.pop:after{animation:none}}
+
 </style></head>
 <body>
+
+<div class="mascot-welcome" id="mascotWelcome">
+ <div class="mascot-card">
+  <h2 style="margin:0">Coucou, moi c'est Bactéo !</h2>
+  <p>Je suis une petite bactérie pleine d'énergie. Je transforme le <strong>N₂ de l'air</strong> en azote utile pour les plantes… Pas mal pour un microbe, non ? 🌱</p>
+  <p><strong>Clique sur moi pour entrer dans le site !</strong></p>
+ </div>
+</div>
+<button type="button" class="mascot-button" id="mascotButton" aria-label="Bactéo, ouvrir l'accueil">🦠</button>
+<div class="mascot-hint" id="mascotHint" aria-live="polite">Bactéo est là si tu veux revenir à l'accueil !</div>
+
 <header><div class="head"><div class="leaf">🌿</div><h1>La fixation biologique de l’azote <span>— Version facile</span></h1></div></header>
 <nav aria-label="Navigation principale" role="tablist"><button type="button" class="active" role="tab" aria-selected="true" data-tab="accueil">⌂ Accueil</button><button type="button" role="tab" aria-selected="false" data-tab="schema">① Le grand schéma</button><button type="button" role="tab" aria-selected="false" data-tab="nodosites">② Les nodosités</button><button type="button" role="tab" aria-selected="false" data-tab="biochimie">③ Fonctionnement biochimique</button><button type="button" role="tab" aria-selected="false" data-tab="quiz">④ Quiz</button><button type="button" role="tab" aria-selected="false" data-tab="lexique">⑤ Lexique</button></nav>
 <main>
@@ -99,6 +130,31 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 </div></section>
 </div></main><footer>Application pédagogique indépendante · Version facile · Les mécanismes précis peuvent varier selon les espèces.</footer>
 <script>
+
+const mascotButton=document.getElementById("mascotButton");
+const mascotWelcome=document.getElementById("mascotWelcome");
+const mascotHint=document.getElementById("mascotHint");
+let mascotEntered=false;
+mascotButton.addEventListener("click",()=>{
+ const homeTab=document.querySelector('nav [data-tab="accueil"]');
+ if(!mascotEntered){
+  mascotEntered=true;
+  homeTab.click();
+  mascotButton.classList.add("pop");
+  mascotWelcome.classList.add("gone");
+  window.setTimeout(()=>{
+   mascotButton.classList.remove("pop");
+   mascotButton.classList.add("docked");
+   mascotHint.classList.add("show");
+   window.setTimeout(()=>mascotHint.classList.remove("show"),4200);
+  },620);
+ }else{
+  homeTab.click();
+  mascotHint.textContent="Bienvenue à l'accueil !";
+  mascotHint.classList.add("show");
+  window.setTimeout(()=>mascotHint.classList.remove("show"),2200);
+ }
+});
 // Navigation entre panneaux : un seul onglet visible à la fois.
 document.querySelectorAll('nav [data-tab]').forEach(button=>button.addEventListener('click',()=>{const name=button.dataset.tab;document.querySelectorAll('nav [data-tab]').forEach(b=>{const selected=b===button;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected?'true':'false')});document.querySelectorAll('.tab-panel').forEach(panel=>{const active=panel.id==='panel-'+name;panel.classList.toggle('active',active);panel.hidden=!active});const activePanel=document.getElementById('panel-'+name);if(activePanel)activePanel.scrollTop=0}));
 document.querySelectorAll('.tab-panel').forEach(panel=>{if(!panel.classList.contains('active'))panel.hidden=true});
