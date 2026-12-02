@@ -149,14 +149,46 @@ const mascotHint=document.getElementById("mascotHint");
 let mascotEntered=false;
 let mascotFactIndex=0;
 const mascotFacts=[
- "Le diazote (N₂) représente environ 78 % de l’air, mais les plantes ne peuvent pas l’utiliser directement !",
- "Dans les nodosités, les bactéries vivent dans les racines : c’est une vraie colocation végétale !",
- "La nitrogénase permet aux bactéries de transformer le N₂ en ammoniac. Une petite merveille biologique !",
- "La leghémoglobine aide à réguler l’oxygène dans les nodosités : la nitrogénase est très sensible à l’O₂.",
- "En échange de l’azote fixé, la plante fournit aux bactéries des composés carbonés issus de la photosynthèse. Marché conclu !"
+ {category:"🔬 Biologie & symbiose",text:"Le poil qui fait un câlin : chez certaines légumineuses, le poil absorbant se courbe autour de la bactérie pour faciliter son entrée dans la racine."},
+ {category:"🔬 Biologie & symbiose",text:"Un tunnel rien que pour moi : je peux progresser dans la racine à l'intérieur d'un cordon d'infection formé par la plante. Un vrai métro souterrain !"},
+ {category:"🔬 Biologie & symbiose",text:"Mon studio privé : dans les cellules de la nodosité, je peux être entouré d'une membrane d'origine végétale. Cette structure s'appelle le symbiosome."},
+ {category:"🔬 Biologie & symbiose",text:"La chimie fait les présentations : la plante et la bactérie échangent des signaux chimiques. Si la reconnaissance fonctionne, la symbiose peut commencer."},
+ {category:"🔬 Biologie & symbiose",text:"Pas d'invasion, une alliance : dans une symbiose efficace, la bactérie et la plante coopèrent au lieu de se combattre."},
+ {category:"🔬 Biologie & symbiose",text:"Les légumineuses ont du flair : lorsque l'azote disponible est faible, certaines plantes libèrent des signaux dans le sol pour attirer leurs partenaires bactériens."},
+ {category:"🔬 Biologie & symbiose",text:"Trop d'azote dans le sol ? La plante peut réduire la formation de nouvelles nodosités. Si l'azote est déjà disponible, elle investit moins dans cette association."},
+ {category:"🌍 Écologie & agriculture",text:"L'art de la rotation : alterner céréales et légumineuses dans un champ peut améliorer la gestion de l'azote et réduire les besoins en engrais azotés."},
+ {category:"🌍 Écologie & agriculture",text:"Les couverts végétaux : le trèfle ou la féverole peuvent couvrir le sol entre deux cultures, limiter l'érosion et contribuer aux apports d'azote."},
+ {category:"🌍 Écologie & agriculture",text:"Moins de pertes : une bonne culture de légumineuses peut aider à limiter le recours aux engrais azotés. L'azote reste toutefois susceptible d'être perdu selon les conditions du sol."},
+ {category:"🌍 Écologie & agriculture",text:"La vie sous les haies : des légumineuses sauvages comme le genêt ou la vesce vivent elles aussi avec des bactéries partenaires."},
+ {category:"🌍 Écologie & agriculture",text:"Un coup de pouce au sol : les légumineuses apportent de la matière organique et peuvent favoriser l'activité biologique des sols."},
+ {category:"🌍 Écologie & agriculture",text:"Pas de photosynthèse, pas de paiement : la plante fournit des composés carbonés fabriqués grâce à la lumière. C'est une partie de l'énergie utilisée par les bactéries."},
+ {category:"⚡ Records & chiffres",text:"L'azote est partout dans le vivant : il entre dans la composition des protéines et de l'ADN. Toi aussi, tu en as besoin !"},
+ {category:"⚡ Records & chiffres",text:"Une triple liaison très solide : les deux atomes de la molécule N₂ sont liés très fortement. La nitrogénase permet aux bactéries de la convertir."},
+ {category:"⚡ Records & chiffres",text:"Moi et le procédé Haber-Bosch : l'industrie fabrique de l'ammoniac à grande échelle grâce à un procédé nécessitant température et pression élevées. La fixation biologique fonctionne grâce à des enzymes."},
+ {category:"⚡ Records & chiffres",text:"Des nodosités de toutes les formes : elles peuvent être rondes, allongées ou ramifiées selon la plante et la bactérie partenaires."},
+ {category:"⚡ Records & chiffres",text:"Un chantier qui démarre vite : dans de bonnes conditions, les premières nodosités peuvent apparaître quelques semaines après la germination."},
+ {category:"🌱 Usages & curiosités",text:"Une grande famille : les Fabacées comptent près de 20 000 espèces. Attention, toutes ne forment pas des nodosités fixatrices d'azote."},
+ {category:"🌱 Usages & curiosités",text:"Les Frankia aussi ! Certaines bactéries du genre Frankia forment des nodosités avec des plantes comme les aulnes, qui ne sont pas des légumineuses."},
+ {category:"🌱 Usages & curiosités",text:"Une histoire ancienne : les associations entre plantes et bactéries fixatrices d'azote ont accompagné l'évolution de nombreux écosystèmes."},
+ {category:"🌱 Usages & curiosités",text:"Un engrais vert sur pied : une légumineuse cultivée puis incorporée au sol peut enrichir celui-ci en matière organique et contribuer à restituer de l'azote."},
+ {category:"🌱 Usages & curiosités",text:"La couleur donne un indice : l'intérieur rose d'une nodosité active est souvent lié à la leghémoglobine. La couleur seule ne suffit cependant pas à mesurer son activité."},
+ {category:"🌱 Usages & curiosités",text:"Sous tes pieds, ça travaille : dans les racines et les nodosités se déroulent des échanges chimiques invisibles à l'œil nu."},
+ {category:"🌱 Usages & curiosités",text:"Petite taille, grand rôle : une bactérie mesure quelques micromètres, mais les populations de bactéries fixatrices contribuent au cycle mondial de l'azote."},
+ {category:"🔬 Biologie & symbiose",text:"Mon intérieur est rose : la plante produit de la leghémoglobine, une molécule qui aide à réguler l'oxygène dans la nodosité. Elle donne souvent cette couleur rose."},
+ {category:"🔬 Biologie & symbiose",text:"On s'envoie des messages chimiques : certaines plantes libèrent des flavonoïdes et les bactéries répondent avec des facteurs Nod. C'est une étape importante de la reconnaissance."},
+ {category:"🔬 Biologie & symbiose",text:"Je change de tenue : dans la nodosité, certaines bactéries se différencient en bactéroïdes, une forme spécialisée dans la symbiose."},
+ {category:"🔬 Biologie & symbiose",text:"La nitrogénase est sensible à l'oxygène : la nodosité aide à maintenir un environnement adapté pour que cette enzyme puisse fonctionner."},
+ {category:"🔬 Biologie & symbiose",text:"À chaque plante ses partenaires : toutes les bactéries ne s'associent pas avec toutes les légumineuses. La compatibilité dépend des espèces."},
+ {category:"🌍 Écologie & agriculture",text:"Une aide pour réduire les engrais : les légumineuses peuvent diminuer le besoin d'engrais azotés de synthèse, dont la fabrication demande beaucoup d'énergie."},
+ {category:"🌍 Écologie & agriculture",text:"Le cadeau d'adieu : après la culture, les résidus de racines et de nodosités se décomposent et libèrent progressivement une partie de leur azote."},
+ {category:"🌍 Écologie & agriculture",text:"Pas seulement les haricots : le mimosa, l'arachide, le trèfle, la luzerne et bien d'autres légumineuses peuvent héberger des bactéries dans leurs racines."},
+ {category:"⚡ Records & chiffres",text:"78 % de l'air, c'est du diazote ! Pourtant, la plupart des plantes ne peuvent pas utiliser directement le N₂ atmosphérique. C'est là que les bactéries fixatrices interviennent."},
+ {category:"⚡ Records & chiffres",text:"Des milliards sous tes pieds : un sol fertile abrite une immense diversité de microorganismes, dont de très nombreuses bactéries."},
+ {category:"⚡ Records & chiffres",text:"Un travail qui coûte de l'énergie : casser la triple liaison de N₂ demande beaucoup d'énergie. La plante fournit aux bactéries des composés carbonés en échange."}
 ];
 function showMascotFact(){
- mascotHint.textContent="💡 Le savais-tu ? "+mascotFacts[mascotFactIndex%mascotFacts.length];
+ const fact=mascotFacts[mascotFactIndex%mascotFacts.length];
+ mascotHint.textContent=fact.category+" · 💡 "+fact.text;
  mascotFactIndex++;
  mascotHint.classList.add("show");
  window.clearTimeout(window.mascotHintTimer);
