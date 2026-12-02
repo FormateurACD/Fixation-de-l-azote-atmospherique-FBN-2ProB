@@ -101,5 +101,45 @@ const texts=[
 ["5. Utilisation par la plante","L’azote est incorporé dans les acides aminés, les protéines et d’autres molécules indispensables."]
 ];
 document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");let t=texts[+b.dataset.s];document.getElementById("explain").innerHTML="<b>"+t[0]+"</b><p>"+t[1]+"</p>"}));
-document.getElementById("formquiz").addEventListener("submit",e=>{e.preventDefault();let ans=["b","a","c","b"],why=["La plante obtient de l’azote qu’elle peut assimiler.","La nitrogénase est l’enzyme de fixation du diazote.","La respiration a besoin d’O₂, mais trop d’O₂ libre perturbe la nitrogénase.","GS/GOGAT participent à l’incorporation de l’azote ammoniacal dans les molécules organiques."],score=0,lines=[];ans.forEach((a,i)=>{let v=document.querySelector('input[name="q'+(i+1)+'"]:checked');let ok=v&&v.value===a;if(ok)score++;lines.push((ok?"✓ ":"✗ ")+why[i])});let r=document.getElementById("result");r.style.display="block";r.innerHTML="<b>Résultat : "+score+"/4</b><br>"+lines.join("<br>")});
+const quizAnswers=["b","a","c","b"];
+const quizExplanations=[
+"Les bactéries fournissent à la plante de l’azote fixé, utilisable pour fabriquer ses molécules azotées.",
+"La nitrogénase est le complexe enzymatique qui permet la réduction du diazote (N₂).",
+"La respiration des bactéroïdes nécessite de l’oxygène, mais une trop forte disponibilité en O₂ peut inhiber la nitrogénase.",
+"Les enzymes GS/GOGAT permettent d’incorporer l’azote ammoniacal dans des molécules organiques, notamment des acides aminés."
+];
+const quizTopics=["nodosites","biochimie","nodosites","biochimie"];
+const quizTopicNames={nodosites:"Les nodosités",biochimie:"Le fonctionnement biochimique"};
+document.getElementById("formquiz").addEventListener("submit",e=>{
+ e.preventDefault();
+ let score=0,lines=[];
+ quizAnswers.forEach((answer,i)=>{
+  const selected=document.querySelector('input[name="q'+(i+1)+'"]:checked');
+  const ok=!!selected&&selected.value===answer;
+  if(ok)score++;
+  const status=ok?"✓ Bonne réponse":"✗ "+(selected?"Ce n’est pas la bonne réponse":"Question sans réponse");
+  const correctLabel=document.querySelector('input[name="q'+(i+1)+'"][value="'+answer+'"]').parentElement.textContent.trim();
+  lines.push('<div style="padding:10px;margin:8px 0;border-radius:10px;background:'+(ok?'#edf8ee':'#fff3ed')+'"><b>'+status+'</b><p style="margin:5px 0"><b>Réponse attendue :</b> '+correctLabel+'</p><p style="margin:5px 0">'+quizExplanations[i]+'</p>'+(ok?'':'<button type="button" class="btn bluebtn" data-quiz-tab="'+quizTopics[i]+'">Revoir : '+quizTopicNames[quizTopics[i]]+'</button>')+'</div>');
+ });
+ const mastered=quizTopics.filter((topic,index)=>document.querySelector('input[name="q'+(index+1)+'"]:checked')?.value===quizAnswers[index]);
+ const needsReview=[...new Set(quizTopics.filter((topic,index)=>document.querySelector('input[name="q'+(index+1)+'"]:checked')?.value!==quizAnswers[index]))];
+ const summary=needsReview.length
+  ?'<p><b>À revoir :</b> '+needsReview.map(topic=>quizTopicNames[topic]).join(' et ')+'</p>'
+  :'<p><b>Bravo !</b> Toutes les notions évaluées sont maîtrisées.</p>';
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML='<h3 style="margin-top:0">Résultat : '+score+'/4</h3>'+summary+'<p><b>Correction détaillée</b></p>'+lines.join("")+'<p>Tu peux modifier tes réponses et vérifier à nouveau, ou recommencer le quiz.</p>';
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("formquiz").addEventListener("reset",()=>{
+ const result=document.getElementById("result");
+ result.style.display="none";
+ result.innerHTML="";
+});
+document.getElementById("result").addEventListener("click",e=>{
+ const button=e.target.closest("[data-quiz-tab]");
+ if(!button)return;
+ const name=button.dataset.quizTab;
+ document.querySelector('nav [data-tab="'+name+'"]').click();
+});
 </script></body></html>
