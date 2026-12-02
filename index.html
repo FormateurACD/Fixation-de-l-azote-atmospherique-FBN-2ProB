@@ -44,6 +44,20 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 #panel-accueil.active .photoarea img,.head .leaf{animation:none!important}
 #panel-accueil .box{transition:none}
 }
+
+/* Nodosités : révélation progressive et animation douce de l'illustration */
+@keyframes noduleReveal{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nodulePhoto{0%{opacity:0;transform:scale(.94) rotate(-1deg)}70%{opacity:1;transform:scale(1.015) rotate(.3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes noduleGlow{0%,100%{box-shadow:0 0 0 0 #e58aa522}50%{box-shadow:0 0 0 7px #e58aa50c}}
+#panel-nodosites.active #nodosites h2{animation:noduleReveal .55s ease both}
+#panel-nodosites.active #nodosites .detailgrid>div:first-child{animation:noduleReveal .65s .1s ease both}
+#panel-nodosites.active #nodosites .detailgrid>div:last-child{animation:noduleReveal .65s .24s ease both}
+#panel-nodosites.active #nodosites .bioimg{animation:nodulePhoto .85s .25s ease both}
+#panel-nodosites.active #nodosites .fact{animation:noduleGlow 4s 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+#panel-nodosites.active #nodosites h2,#panel-nodosites.active #nodosites .detailgrid>div,
+#panel-nodosites.active #nodosites .bioimg,#panel-nodosites.active #nodosites .fact{animation:none!important}
+}
 </style></head>
 <body>
 <header><div class="head"><div class="leaf">🌿</div><h1>La fixation biologique de l’azote <span>— Version facile</span></h1></div></header>
@@ -75,9 +89,6 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 </div>
 <div class="tab-panel" id="panel-quiz" role="tabpanel"><section class="section bottom" id="quiz">
 <div class="box mini blue"><h3>④ Quiz interactif</h3><p>Teste ta compréhension avec quatre questions et une correction automatique.</p><a class="btn bluebtn" href="#quizform">Commencer le quiz →</a></div>
-<div class="box mini green"><h3>⑤ Le lexique</h3><p>Retrouve les définitions des termes importants du cours.</p><a class="btn" href="#lexique">Voir le lexique →</a></div>
-<div class="box mini purple"><h3>⚙ Biochimie</h3><p>ATP, électrons, léghémoglobine, GS et GOGAT.</p><a class="btn purplebtn" href="#biochimie">Explorer →</a></div>
-<div class="box mini rose"><h3>🌱 Les nodosités</h3><p>Comprendre leur formation, leur rôle et leur couleur.</p><a class="btn rosebtn" href="#nodosites">Découvrir →</a></div>
 </section>
 <section class="section box" id="quizform"><h2>Quiz : teste tes connaissances</h2><form id="formquiz">
 <div class="q"><b>1. Quel est le bénéfice principal pour la plante ?</b><label><input type="radio" name="q1" value="a"> Produire du dioxygène</label><label><input type="radio" name="q1" value="b"> Obtenir de l’azote assimilable</label><label><input type="radio" name="q1" value="c"> Remplacer la photosynthèse</label></div>
