@@ -39,15 +39,17 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 .mascot-card p{margin:0;line-height:1.5}
 .mascot-card strong{color:#087343}
 .mascot-button{position:relative;z-index:1001;left:auto;top:auto;width:112px;height:112px;transform:none;margin:0 auto 4px;border:0;border-radius:50%;background:#e8f7e9;box-shadow:0 8px 26px #002b1740;cursor:pointer;font-size:66px;display:grid;place-items:center;transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),width .7s,height .7s,transform .7s,background .3s}
+.mascot-button:not(.docked){width:164px;height:164px;animation:mascotBob 2.8s ease-in-out infinite}
 .mascot-button:focus-visible{outline:4px solid #f4c542;outline-offset:5px}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 .mascot-button img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
-.mascot-button.docked{position:fixed;left:auto;top:auto;right:18px;bottom:18px;width:62px;height:62px;margin:0;transform:none;font-size:37px}
+.mascot-button.docked{position:fixed;left:auto;top:auto;right:18px;bottom:18px;width:76px;height:76px;margin:0;transform:none;font-size:37px;animation:none}
 .mascot-button:after{content:"";position:absolute;inset:-9px;border:3px dashed #7bc58e;border-radius:50%;opacity:0;pointer-events:none}
 .mascot-button.pop{animation:mascotPop .62s ease-out}
 .mascot-button.pop:after{animation:mascotBurst .62s ease-out}
 @keyframes mascotPop{0%{scale:1}35%{scale:1.35}65%{scale:.72}100%{scale:1}}
 @keyframes mascotBurst{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.2);opacity:0}}
-.mascot-hint{position:fixed;z-index:1000;right:90px;bottom:27px;background:#fff;border:1px solid #cfe5d4;border-radius:14px;padding:9px 12px;box-shadow:0 4px 16px #002b1720;font-size:13px;font-weight:700;color:#175b3a;opacity:0;pointer-events:none;transition:opacity .3s}
+.mascot-hint{position:fixed;z-index:1002;right:90px;bottom:27px;background:#fff;border:1px solid #cfe5d4;border-radius:14px;padding:9px 12px;box-shadow:0 4px 16px #002b1720;font-size:13px;font-weight:700;color:#175b3a;opacity:0;pointer-events:none;transition:opacity .3s}
 .mascot-hint.show{opacity:1}
 @media(max-width:620px){.mascot-button.docked{right:12px;bottom:12px;width:56px;height:56px;font-size:33px}.mascot-hint{right:78px;bottom:18px;max-width:210px}}
 @media(prefers-reduced-motion:reduce){.mascot-welcome,.mascot-button,.mascot-hint{transition:none}.mascot-button.pop,.mascot-button.pop:after{animation:none}}
@@ -60,7 +62,7 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
   <button type="button" class="mascot-button" id="mascotButton" aria-label="Bactéo, ouvrir l'accueil"><img src="assets/bacteo.webp" alt=""></button>
   <h2 style="margin:0">Coucou, moi c'est Bactéo !</h2>
   <p>Je suis une petite bactérie pleine d'énergie. Je transforme le <strong>N₂ de l'air</strong> en azote utile pour les plantes… Pas mal pour un microbe, non ? 🌱</p>
-  <p><strong>Clique sur moi pour entrer dans le site !</strong></p>
+  <p><strong>Clique sur moi pour découvrir une anecdote !</strong></p>
  </div>
 </div>
 <div class="mascot-hint" id="mascotHint" aria-live="polite">Bactéo est là si tu veux revenir à l'accueil !</div>
@@ -136,25 +138,34 @@ const mascotButton=document.getElementById("mascotButton");
 const mascotWelcome=document.getElementById("mascotWelcome");
 const mascotHint=document.getElementById("mascotHint");
 let mascotEntered=false;
+let mascotFactIndex=0;
+const mascotFacts=[
+ "Le diazote (N₂) représente environ 78 % de l’air, mais les plantes ne peuvent pas l’utiliser directement !",
+ "Dans les nodosités, les bactéries vivent dans les racines : c’est une vraie colocation végétale !",
+ "La nitrogénase permet aux bactéries de transformer le N₂ en ammoniac. Une petite merveille biologique !",
+ "La leghémoglobine aide à réguler l’oxygène dans les nodosités : la nitrogénase est très sensible à l’O₂.",
+ "En échange de l’azote fixé, la plante fournit aux bactéries des composés carbonés issus de la photosynthèse. Marché conclu !"
+];
+function showMascotFact(){
+ mascotHint.textContent="💡 Le savais-tu ? "+mascotFacts[mascotFactIndex%mascotFacts.length];
+ mascotFactIndex++;
+ mascotHint.classList.add("show");
+ window.clearTimeout(window.mascotHintTimer);
+ window.mascotHintTimer=window.setTimeout(()=>mascotHint.classList.remove("show"),6500);
+}
 mascotButton.addEventListener("click",()=>{
- const homeTab=document.querySelector('nav [data-tab="accueil"]');
  if(!mascotEntered){
   mascotEntered=true;
-  homeTab.click();
   mascotButton.classList.add("pop");
   mascotWelcome.classList.add("gone");
   window.setTimeout(()=>{
    mascotButton.classList.remove("pop");
    document.body.appendChild(mascotButton);
    mascotButton.classList.add("docked");
-   mascotHint.classList.add("show");
-   window.setTimeout(()=>mascotHint.classList.remove("show"),4200);
+   showMascotFact();
   },620);
  }else{
-  homeTab.click();
-  mascotHint.textContent="Bienvenue à l'accueil !";
-  mascotHint.classList.add("show");
-  window.setTimeout(()=>mascotHint.classList.remove("show"),2200);
+  showMascotFact();
  }
 });
 // Navigation entre panneaux : un seul onglet visible à la fois.
