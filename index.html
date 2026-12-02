@@ -51,7 +51,7 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 .mascot-button:not(.docked){width:164px;height:164px;animation:mascotBob 2.8s ease-in-out infinite}
 .mascot-button:focus-visible{outline:4px solid #f4c542;outline-offset:5px}
 @keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-.mascot-button img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+.mascot-button img{display:block;width:100%;height:100%;object-fit:contain;border-radius:0;background:#fff}
 .mascot-button.docked{position:fixed;left:auto;top:auto;right:18px;bottom:18px;width:76px;height:76px;margin:0;transform:none;font-size:37px;animation:none}
 .mascot-button:after{content:"";position:absolute;inset:-9px;border:3px dashed #7bc58e;border-radius:50%;opacity:0;pointer-events:none}
 .mascot-button.pop{animation:mascotPop .62s ease-out}
@@ -68,7 +68,7 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 
 <div class="mascot-welcome" id="mascotWelcome">
  <div class="mascot-card">
-  <button type="button" class="mascot-button" id="mascotButton" aria-label="Bactéo, ouvrir l'accueil"><img src="assets/bacteo.webp" alt=""></button>
+  <button type="button" class="mascot-button" id="mascotButton" aria-label="Bactéo, ouvrir l'accueil"><img src="assets/bacteo-orange.webp" alt="Bactéo, une bactérie orange souriante"></button>
   <h2 style="margin:0">Coucou, moi c'est Bactéo !</h2>
   <p>Je suis une petite bactérie pleine d'énergie. Je transforme le <strong>N₂ de l'air</strong> en azote utile pour les plantes… Pas mal pour un microbe, non ? 🌱</p>
   <p><strong>Clique sur moi pour entrer dans l'application !</strong></p>
