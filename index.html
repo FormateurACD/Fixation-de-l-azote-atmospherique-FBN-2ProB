@@ -145,6 +145,7 @@ mascotButton.addEventListener("click",()=>{
   mascotWelcome.classList.add("gone");
   window.setTimeout(()=>{
    mascotButton.classList.remove("pop");
+   document.body.appendChild(mascotButton);
    mascotButton.classList.add("docked");
    mascotHint.classList.add("show");
    window.setTimeout(()=>mascotHint.classList.remove("show"),4200);
