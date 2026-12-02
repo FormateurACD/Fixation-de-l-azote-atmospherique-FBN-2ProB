@@ -32,6 +32,14 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:fl
 
 /* Onglet Nodosités : affichage sans animation particulière */
 
+/* Ajustements de netteté et de taille de Bactéo */
+.mascot-button img{object-fit:contain;image-rendering:auto}
+.mascot-button:not(.docked){width:190px;height:190px;animation:mascotBob 3.2s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mascot-button.docked{width:96px;height:96px;right:20px;bottom:20px}
+@media(max-width:620px){.mascot-button.docked{width:82px;height:82px;right:12px;bottom:12px}}
+
+
 /* Mascotte d'accueil */
 .mascot-welcome{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(10,45,29,.78);backdrop-filter:blur(5px);transition:opacity .45s ease,visibility .45s ease}
 .mascot-welcome.gone{opacity:0;visibility:hidden;pointer-events:none}
