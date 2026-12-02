@@ -28,22 +28,7 @@ footer{text-align:center;color:#60736a;padding:25px}
 html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header,nav,footer{flex-shrink:0}nav{position:relative;top:auto;gap:6px}nav button{border:0;background:transparent;text-decoration:none;color:#123e2d;font:inherit;font-weight:800;padding:8px 13px;border-radius:20px;cursor:pointer}nav button:hover,nav button.active{background:#e5f4e8;color:#087343}nav button:focus-visible{outline:3px solid #168c58;outline-offset:2px}main{flex:1;min-height:0;overflow:hidden;width:100%}.tab-panel{display:none;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.tab-panel.active{display:block}footer{padding:5px 12px;font-size:12px}
 @media(max-width:620px){nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}nav button{flex:0 0 auto;padding:8px 10px;font-size:13px}main{padding:8px}.tab-panel{padding-bottom:10px}}
 
-/* Accueil : apparition progressive et mouvement discret des illustrations */
-@keyframes homeRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes homeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes leafSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
-#panel-accueil.active .intro{animation:homeRise .65s cubic-bezier(.2,.7,.25,1) both}
-#panel-accueil.active .photoarea{animation:homeRise .75s .12s cubic-bezier(.2,.7,.25,1) both}
-#panel-accueil.active .checks{animation:homeRise .75s .24s cubic-bezier(.2,.7,.25,1) both}
-#panel-accueil.active .photoarea img{animation:homeFloat 5s ease-in-out 1s infinite}
-.head .leaf{display:inline-block;transform-origin:bottom center;animation:leafSway 3.8s ease-in-out infinite}
-#panel-accueil .box{transition:transform .25s ease,box-shadow .25s ease}
-#panel-accueil .box:hover{transform:translateY(-3px);box-shadow:0 9px 22px #153d2618}
-@media(prefers-reduced-motion:reduce){
-#panel-accueil.active .intro,#panel-accueil.active .photoarea,#panel-accueil.active .checks,
-#panel-accueil.active .photoarea img,.head .leaf{animation:none!important}
-#panel-accueil .box{transition:none}
-}
+/* Accueil : affichage sans animation particulière */
 
 /* Onglet Nodosités : affichage sans animation particulière */
 </style></head>
